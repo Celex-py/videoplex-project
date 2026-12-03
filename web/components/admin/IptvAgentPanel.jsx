@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-export default function IptvAgentPanel({ apiBase = '' }) {
+function resolveApiBase(){const configured=String(import.meta.env.VITE_API_URL||localStorage.getItem('videoplex:apiUrl')||'').replace(/\/$/,'');const remote=typeof window!=='undefined'&&!['localhost','127.0.0.1'].includes(window.location.hostname);return remote&&/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(configured)?'':configured;}\nexport default function IptvAgentPanel({ apiBase = resolveApiBase() }) {
  const [token,setToken]=useState(''),[allowed,setAllowed]=useState(false),[status,setStatus]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false);
  const headers=token?{Authorization:'Bearer '+token}:{};
  const refresh=useCallback(async()=>{if(!token)return;const r=await fetch(apiBase+'/api/iptv-agent/status',{headers});if(r.status===401||r.status===403){setAllowed(false);return;}if(!r.ok)throw new Error('Unable to read scan status');setStatus(await r.json());},[apiBase,token]);

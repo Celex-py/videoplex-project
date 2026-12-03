@@ -1,6 +1,8 @@
 import { Router } from 'express';
+import { authenticate, requireRole } from '../middleware/auth';
 
 const router = Router();
+router.use(authenticate, requireRole('ADMIN'));
 const PLAYLIST_URL = 'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8';
 type Result = { url: string; name: string; country: string; category: string; status: 'active' | 'inactive' | 'unknown'; checkedAt: string; httpStatus?: number; reason: string };
 type Event = { at: string; level: 'info' | 'success' | 'warning' | 'error'; message: string };

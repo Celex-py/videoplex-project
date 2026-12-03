@@ -5,6 +5,7 @@ import App from "../App.jsx";
 import LiveTV from "../LiveTV.jsx";
 import FeaturedStreams from "../FeaturedStreams.jsx";
 import HeroCarousel from "../HeroCarousel.jsx";
+import IptvAgentPanel from "../components/admin/IptvAgentPanel.jsx";
 import "../LiveTV.css";
 import "../FeaturedStreams.css";
 import "../HeroCarousel.css";
@@ -36,7 +37,7 @@ function SectionMount() {
   if (!host) return null;
   if (view === "spotlight") return createPortal(<FeaturedStreams />, host);
   if (view === "live") return createPortal(<LiveTV />, host);
-  return createPortal(<><HeroCarousel /><FeaturedStreams /><LiveTV /></>, host);
+  return createPortal(<><IptvAgentPanel /><HeroCarousel /><FeaturedStreams /><LiveTV /></>, host);
 }
 
 function Root() {

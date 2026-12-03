@@ -50,7 +50,7 @@ async function probe(channel: ReturnType<typeof parsePlaylist>[number]): Promise
       if (response.status === 404 || response.status === 410) {
         return { ...channel, status: 'inactive', checkedAt: new Date().toISOString(), httpStatus: response.status, reason: 'Stream not found' };
       }
-      if (response.status === 401 || response.status === 403 || response.status === 429 || response.status >= 500) {
+      if (response.status === 401 || response.status === 403 || response.status === 416 || response.status === 429 || response.status >= 500) {
         lastReason = `Provider returned HTTP ${response.status}; access may be restricted or temporary`;
       } else if (response.ok) {
         const sample = Buffer.from(await response.arrayBuffer()).subarray(0, 65536).toString('utf8');
@@ -62,7 +62,7 @@ async function probe(channel: ReturnType<typeof parsePlaylist>[number]): Promise
         return { ...channel, status: 'active', checkedAt: new Date().toISOString(), httpStatus: response.status, reason: 'Stream responded successfully' };
       } else {
         lastReason = `Provider returned HTTP ${response.status}`;
-        if (response.status >= 400 && response.status < 500) {
+        if (response.status >= 400 && response.status < 500 && response.status !== 416) {
           return { ...channel, status: 'inactive', checkedAt: new Date().toISOString(), httpStatus: response.status, reason: lastReason };
         }
       }
@@ -77,6 +77,7 @@ async function runScan() {
   if (scan.running) return;
   scan = { running: true, startedAt: new Date().toISOString(), finishedAt: null, total: 0, completed: 0, active: 0, inactive: 0, unknown: 0 };
   events.length = 0;
+  results.clear();
   log('info', 'Fetching the IPTV source playlist');
   try {
     const response = await fetch(PLAYLIST_URL, { headers: { 'User-Agent': 'VideoPlex/1.0' }, signal: AbortSignal.timeout(20000) });

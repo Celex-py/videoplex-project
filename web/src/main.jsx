@@ -36,7 +36,7 @@ function SectionMount() {
 
   if (!host) return null;
   if (view === "spotlight") return createPortal(<FeaturedStreams />, host);
-  if (view === "live") return createPortal(<LiveTV />, host);
+  if (view === "live") return createPortal(<><IptvAgentPanel /><LiveTV /></>, host);
   return createPortal(<><IptvAgentPanel /><HeroCarousel /><FeaturedStreams /><LiveTV /></>, host);
 }
 

@@ -10,6 +10,7 @@ import videoRoutes    from './routes/videos';
 import playlistRoutes from './routes/playlists';
 import liveRoutes     from './routes/live';
 import iptvRoutes     from './routes/iptv';
+import iptvAgentRoutes from './routes/iptvAgent';
 import adminRoutes    from './routes/admin';
 import webhookRoutes  from './routes/webhooks';
 
@@ -32,6 +33,7 @@ app.use('/api/videos',    videoRoutes);
 app.use('/api/playlists', playlistRoutes);
 app.use('/api/live',      liveRoutes);
 app.use('/api/iptv',      iptvRoutes);
+app.use('/api/iptv-agent', iptvAgentRoutes);
 app.use('/api/admin',     adminRoutes);
 app.use('/api/webhooks',  webhookRoutes);
 
